@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='11' cy='16' rx='7' ry='11' fill='%23ffb84d'/%3E%3Cellipse cx='23' cy='16' rx='7' ry='11' fill='%233fd0c9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" aria-live="polite">
+      <div class="hud-chip" id="hud-level">Level 1 · Harbor Dawn</div>
+      <div class="hud-chip strong" id="hud-found">0 / 5 found · 5 remain</div>
+      <div class="hud-chip" id="hud-score">Score 0</div>
+      <div class="hud-chip" id="hud-combo">Combo ×1</div>
+      <div class="hud-chip" id="hud-hearts" title="Focus hearts">♥♥♥♥♥</div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-hint" type="button" title="Hint (H)">💡 Hint <span id="hint-count">3</span></button>
+      <button id="btn-lens" type="button" title="Magnifier lens (L)" aria-pressed="false">🔍 Lens</button>
+      <button id="btn-pause" type="button" title="Pause (P)">⏸ Pause</button>
+      <button id="btn-mute" type="button" title="Sound (M)" aria-pressed="false">🔊</button>
+      <button id="btn-menu" type="button" title="Level map">☰ Map</button>
+    </div>
+  </header>
+
+  <div id="timer-wrap" aria-hidden="true">
+    <div id="timer-bar"></div>
+    <span id="timer-text">3:00</span>
+  </div>
+  <div id="progress-dots" aria-hidden="true"></div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-a">A · Original</span><span class="panel-note">click either picture</span></figcaption>
+      <div class="panel-frame" id="frame-a">
+        <canvas id="panel-a" width="600" height="450" tabindex="0"
+          aria-label="Original picture. Use arrow keys to move the marker and Enter to mark a difference."></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-b">B · Twin</span><span class="panel-note">something changed…</span></figcaption>
+      <div class="panel-frame" id="frame-b">
+        <canvas id="panel-b" width="600" height="450" tabindex="0"
+          aria-label="Twin picture with hidden differences. Use arrow keys to move the marker and Enter to mark a difference."></canvas>
+      </div>
+    </figure>
+  </main>
+
+  <footer id="statusbar">
+    <p id="status" role="status" aria-live="polite">Find every difference before the lanterns dim.</p>
+    <p class="keys">Click / tap to mark · <b>H</b> hint · <b>L</b> lens · <b>P</b> pause · <b>←→↑↓</b> + <b>Enter</b> keyboard mark · <b>M</b> mute</p>
+  </footer>
+
+  <section id="overlay" class="show" aria-modal="true" role="dialog">
+    <div id="overlay-card"></div>
+  </section>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
